@@ -7,18 +7,18 @@ import (
 	"sync"
 )
 
-type WeatherStorage struct {
+type StorageHumidity struct {
 	mu     sync.Mutex
 	sketch []map[coordinates2.Coordinates]float64
 }
 
-func (ws *WeatherStorage) appendixStorage(maps map[coordinates2.Coordinates]float64) {
+func (ws *StorageHumidity) appendixStorage(maps map[coordinates2.Coordinates]float64) {
 	ws.mu.Lock()
 	defer ws.mu.Unlock()
 	ws.sketch = append(ws.sketch, maps)
 }
 
-func RunHumiditySensors(wg *sync.WaitGroup, ctx context.Context, storage *WeatherStorage) {
+func RunHumiditySensors(wg *sync.WaitGroup, ctx context.Context, storage *StorageHumidity) {
 	sensors := rand.Intn(9) + 1
 	for i := 0; i < sensors; i++ {
 		wg.Add(1)
