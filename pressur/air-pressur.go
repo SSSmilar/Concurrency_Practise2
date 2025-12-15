@@ -29,7 +29,7 @@ func RunPressurSensors(wg *sync.WaitGroup, ctx context.Context, storage *Storage
 				return
 			default:
 				dayDate := make(map[coordinates2.Coordinates]float64)
-				pressure := rand.Float64() + 1
+				pressure := rand.Float64() * 10
 				dayDate[coordinates2.GenerateRandomCoordinates()] = pressure
 				storage.appendixStorage(dayDate)
 			}
